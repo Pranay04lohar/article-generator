@@ -1,0 +1,6 @@
+{
+  "title": "Node.js Event Loop Explained",
+  "slug": "nodejs-event-loop-explained",
+  "content": "# Node.js Event Loop Explained\n\nThe event loop is the heart of Node.js, enabling its non-blocking I/O operations. Understanding the event loop is crucial for writing efficient Node.js applications.\n\n## What is the Event Loop?\n\nThe event loop is what allows Node.js to perform non-blocking I/O operations despite JavaScript being single-threaded. It offloads operations to the system kernel whenever possible.\n\n## How It Works\n\nThe event loop has several phases:\n\n1. **Timers**: Executes callbacks scheduled by setTimeout() and setInterval()\n2. **Pending callbacks**: Executes I/O callbacks deferred to the next loop iteration\n3. **Idle, prepare**: Internal use only\n4. **Poll**: Fetch new I/O events\n5. **Check**: setImmediate() callbacks are invoked here\n6. **Close callbacks**: Some close callbacks, e.g. socket.on('close', ...)\n\n## Example\n\n```javascript\nconsole.log('Start');\n\nsetTimeout(() => {\n  console.log('Timer');\n}, 0);\n\nPromise.resolve().then(() => {\n  console.log('Promise');\n});\n\nconsole.log('End');\n```\n\nOutput:\n```\nStart\nEnd\nPromise\nTimer\n```\n\n## Conclusion\n\nUnderstanding the event loop helps you write more efficient Node.js code and avoid common pitfalls.",
+  "date": "2024-01-19T00:00:00.000Z"
+}
